@@ -39,12 +39,15 @@ func _input(event: InputEvent) -> void:
 		query.exclude = [self]
 		var results = space_state.intersect_shape(query)
 		for result in results:
-			if "Box" == result.collider.name:
-				held_box = result.collider
+			var collider = result.collider
+			if not is_instance_valid(collider):
+				continue
+			if "Box" == collider.name:
+				held_box = collider
 				held_box.hold(self)
 				break
-			if result.collider is Area2D:
-				interactive = result.collider
+			if collider is Area2D:
+				interactive = collider
 	if event.is_action_released("pickup"):
 		if interactive and interactive.has_method("activate"):
 			interactive.activate()
@@ -134,6 +137,8 @@ func handle_collisions(delta):
 	for i in collision_count:
 		var collision = get_slide_collision(i)
 		var collider = collision.get_collider()
+		if not is_instance_valid(collider):
+			continue
 		if "Wall" in collider.name:
 			var normal = collision.get_normal()
 			if abs(normal.x) > 0.8:

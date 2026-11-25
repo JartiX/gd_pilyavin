@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bq75x2ya4wf6a"]
 
 [ext_resource type="Theme" uid="uid://qofn3xx0ldr7" path="res://main_theme.tres" id="1_7w7rl"]
+[ext_resource type="Script" uid="uid://cu3mqvuevhfsy" path="res://scenes/ui/menu.gd" id="1_wedc3"]
 
 [node name="Menu" type="Node2D" unique_id=1434317320]
+script = ExtResource("1_wedc3")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1327122982]
 offset_right = 1152.0
@@ -17,3 +19,41 @@ theme = ExtResource("1_7w7rl")
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_font_sizes/font_size = 80
 text = "Pause"
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=961022903]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Resume"
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=373634864]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Exit"
+
+[node name="Volume" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=99510381]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Volume" unique_id=1125629713]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+text = "Volume"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/VBoxContainer/Volume" unique_id=1505851174]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.1
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=874615449]
+layout_mode = 2
+theme = ExtResource("1_7w7rl")
+theme_override_font_sizes/font_size = 41
+text = "Levels"
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1508117456]
+layout_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ResumeButton" to="." method="_unpause"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit"]
+[connection signal="value_changed" from="CenterContainer/VBoxContainer/Volume/HSlider" to="." method="_on_volume_changed"]
+[connection signal="item_selected" from="CenterContainer/VBoxContainer/OptionButton" to="." method="on_level_button"]

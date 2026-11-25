@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://byrqire22eoaa"]
+
+[ext_resource type="Script" uid="uid://brxkm0xho1uc1" path="res://scenes/levels/infinity.gd" id="1_0lati"]
+[ext_resource type="PackedScene" uid="uid://bgjdjq3i5fjp4" path="res://scenes/items/platform.tscn" id="2_platform"]
+[ext_resource type="Texture2D" uid="uid://dy6rf3t4d4dxd" path="res://assets/parallax/parallax-mountain-bg.png" id="1_2k0ek"]
+[ext_resource type="Texture2D" uid="uid://c73s0jgnxlksg" path="res://assets/parallax/parallax-mountain-montain-far.png" id="2_far"]
+[ext_resource type="Texture2D" uid="uid://di5uftgri0ttj" path="res://assets/parallax/parallax-mountain-mountains.png" id="3_mountains"]
+[ext_resource type="Texture2D" uid="uid://ce4xduhk0fjt3" path="res://assets/parallax/parallax-mountain-trees.png" id="4_trees"]
+[ext_resource type="Texture2D" uid="uid://0kris3x5voa8" path="res://assets/parallax/parallax-mountain-foreground-trees.png" id="5_foreground"]
+[ext_resource type="Texture2D" uid="uid://gnpj8v1qvhci" path="res://assets/items/cherries.png" id="8_fruit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fruit"]
+radius = 22.0
+
+[node name="Infinity" type="Node2D" unique_id=1089395848]
+process_mode = 1
+script = ExtResource("1_0lati")
+platform_scene = ExtResource("2_platform")
+
+[node name="Background" type="Node2D" parent="." unique_id=351768247]
+z_index = -10
+texture_filter = 1
+
+[node name="Sky" type="Parallax2D" parent="Background" unique_id=655147354]
+scroll_scale = Vector2(0.05, 0)
+repeat_size = Vector2(1156, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/Sky" unique_id=1887137033]
+position = Vector2(0, -32)
+scale = Vector2(4.25, 4.25)
+texture = ExtResource("1_2k0ek")
+centered = false
+
+[node name="FarMountains" type="Parallax2D" parent="Background" unique_id=1862614546]
+scroll_scale = Vector2(0.15, 0)
+repeat_size = Vector2(1156, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/FarMountains" unique_id=1881382798]
+position = Vector2(0, -32)
+scale = Vector2(4.25, 4.25)
+texture = ExtResource("2_far")
+centered = false
+
+[node name="Mountains" type="Parallax2D" parent="Background" unique_id=1470232670]
+scroll_scale = Vector2(0.35, 0)
+repeat_size = Vector2(2312, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/Mountains" unique_id=1166085996]
+position = Vector2(0, -32)
+scale = Vector2(4.25, 4.25)
+texture = ExtResource("3_mountains")
+centered = false
+
+[node name="Trees" type="Parallax2D" parent="Background" unique_id=500964908]
+scroll_scale = Vector2(0.6, 0)
+repeat_size = Vector2(2312, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/Trees" unique_id=943801749]
+position = Vector2(0, -32)
+scale = Vector2(4.25, 4.25)
+texture = ExtResource("4_trees")
+centered = false
+
+[node name="ForegroundTrees" type="Parallax2D" parent="Background" unique_id=1190881484]
+scroll_scale = Vector2(0.85, 0)
+repeat_size = Vector2(2312, 0)
+
+[node name="Background" type="Sprite2D" parent="Background/ForegroundTrees" unique_id=418262807]
+position = Vector2(0, -32)
+scale = Vector2(4.25, 4.25)
+texture = ExtResource("5_foreground")
+centered = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=172003194]
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=1866938522]
+position = Vector2(96, 390)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=292553061]
+
+[node name="Finish" type="Area2D" parent="."]
+visible = false
+monitoring = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Finish"]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("8_fruit")
+hframes = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Finish"]
+shape = SubResource("CircleShape2D_fruit")
+
+[connection signal="body_entered" from="Finish" to="." method="_on_finish_body_entered"]
