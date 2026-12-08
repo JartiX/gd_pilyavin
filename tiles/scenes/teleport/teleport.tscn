@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cwos3vmibfls0"]
+
+[ext_resource type="Script" uid="uid://ceffqa62e1nfc" path="res://scenes/teleport/teleport.gd" id="1_teleport"]
+[ext_resource type="Texture2D" uid="uid://r42k6hc6xvw1" path="res://assets/tilesets/Doors.png" id="2_doors"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(16, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_activation"]
+size = Vector2(28, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_closed"]
+atlas = ExtResource("2_doors")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opening"]
+atlas = ExtResource("2_doors")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_open"]
+atlas = ExtResource("2_doors")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_door"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_closed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opening")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_open")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 10.0
+}]
+
+[node name="Teleport" type="Node2D" unique_id=425225220]
+script = ExtResource("1_teleport")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1131117945]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=997842509]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1021687409]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1913794852]
+shape = SubResource("RectangleShape2D_activation")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=945567533]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_door")
+animation = &"open"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
